@@ -1,0 +1,19 @@
+version:  '3.12'
+services:
+  web:
+  #The web service is defined here. It uses the Dockerfile in the current directory to build the image. It also maps port 5000 of the container to port 5000 of the host machine and mounts the current directory as a volume to /app in the container.
+  #The build context is set to the current directory (.) which means that the Dockerfile and all the files in the current directory will be used to build the image.
+  #The ports section maps port 5000 of the container to port 5000 of the host machine, allowing you to access the Flask application running inside the container from your host machine.
+  #The volumes section mounts the current directory (.) to /app in the container, allowing you to make changes to the code on your host machine and have those changes reflected in the container without needing to rebuild the image.
+  #This setup is useful for development purposes, as it allows you to see changes in real-time without needing to rebuild the Docker image every time you make a change to your code.
+  #In summary, this docker-compose.yml file defines a single service called "web" that builds an image from the current directory, exposes port 5000, and mounts the current directory as a volume to /app in the container.
+    build: .
+    ports:
+      - "5000:5000"
+    volumes:
+      - .:/app
+
+
+#CLI commands:
+#docker compose up is used to start the application and docker compose down is used to stop the application.
+#docker compose up --build --force-recreate --no-deps web is used to rebuild the image and recreate the container without starting the dependencies.
